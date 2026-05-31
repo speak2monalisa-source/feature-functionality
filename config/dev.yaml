@@ -1,0 +1,10 @@
+sip_server: 10.10.10.100
+sip_port: 5060
+
+caller: 1001
+callee: 1002
+
+transport: udp
+
+calls: 10
+rate: 2

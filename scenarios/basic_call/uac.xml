@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<scenario name="Basic Call">
+
+<send retrans="500">
+<![CDATA[
+
+INVITE sip:[service]@[remote_ip] SIP/2.0
+Via: SIP/2.0/UDP [local_ip]:[local_port]
+From: <sip:1001@[local_ip]>;tag=[call_number]
+To: <sip:1002@[remote_ip]>
+Call-ID: [call_id]
+CSeq: 1 INVITE
+Contact: <sip:1001@[local_ip]:[local_port]>
+Content-Type: application/sdp
+Content-Length: [len]
+
+v=0
+o=user1 123 456 IN IP4 [local_ip]
+s=VoIP Test
+c=IN IP4 [local_ip]
+t=0 0
+m=audio [media_port] RTP/AVP 0
+a=rtpmap:0 PCMU/8000
+
+]]>
+</send>
+
+<recv response="100" optional="true"/>
+<recv response="180" optional="true"/>
+
+<recv response="200"/>
+
+<send>
+<![CDATA[
+
+ACK sip:[remote_ip] SIP/2.0
+Via: SIP/2.0/UDP [local_ip]:[local_port]
+From: <sip:1001@[local_ip]>;tag=[call_number]
+To: <sip:1002@[remote_ip]>[peer_tag_param]
+Call-ID: [call_id]
+CSeq: 1 ACK
+Content-Length: 0
+
+]]>
+</send>
+
+<pause milliseconds="5000"/>
+
+<send>
+<![CDATA[
+
+BYE sip:[remote_ip] SIP/2.0
+Via: SIP/2.0/UDP [local_ip]:[local_port]
+From: <sip:1001@[local_ip]>;tag=[call_number]
+To: <sip:1002@[remote_ip]>[peer_tag_param]
+Call-ID: [call_id]
+CSeq: 2 BYE
+Content-Length: 0
+
+]]>
+</send>
+
+<recv response="200"/>
+
+</scenario>

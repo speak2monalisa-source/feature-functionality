@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.5 on darwin)" generated="2026-05-31T22:02:17.362553" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/Users/monalishathumba/Documents/robot-sipp-framework/tests">
+<suite id="s1-s1" name="Basic Call" source="/Users/monalishathumba/Documents/robot-sipp-framework/tests/basic_call.robot">
+<test id="s1-s1-t1" name="Verify Basic SIP Call" line="12">
+<kw name="Execute SIP Scenario" owner="SIPKeywords">
+<kw name="Run Sipp" owner="SIPLibrary">
+<msg time="2026-05-31T22:02:17.395664" level="INFO">${result} = </msg>
+<var>${result}</var>
+<arg>${ip}</arg>
+<arg>${scenario}</arg>
+<arg>rate=${rate}</arg>
+<arg>calls=${calls}</arg>
+<status status="PASS" start="2026-05-31T22:02:17.379963" elapsed="0.015752"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-31T22:02:17.396099" level="INFO"/>
+<arg>${result}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-31T22:02:17.395865" elapsed="0.000252"/>
+</kw>
+<arg>${SERVER}</arg>
+<arg>${SCENARIO}</arg>
+<arg>1</arg>
+<arg>1</arg>
+<status status="PASS" start="2026-05-31T22:02:17.379763" elapsed="0.016397"/>
+</kw>
+<status status="PASS" start="2026-05-31T22:02:17.379541" elapsed="0.016722"/>
+</test>
+<status status="PASS" start="2026-05-31T22:02:17.377347" elapsed="0.019113"/>
+</suite>
+<status status="PASS" start="2026-05-31T22:02:17.362989" elapsed="0.033627"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="1" fail="0" skip="0">Tests</stat>
+<stat name="Basic Call" id="s1-s1" pass="1" fail="0" skip="0">Tests.Basic Call</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
